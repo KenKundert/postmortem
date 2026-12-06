@@ -265,6 +265,7 @@ schema = Schema(
                 Required('email'): to_emails,
                 'gpg_id': to_gpg_id,
                 'attach': to_paths,
+                'attach_more': to_paths,
                 'networth': to_str,
                 'salutation': to_str,
                 'accounts': to_int,
@@ -401,7 +402,8 @@ try:
         )
 
         # copy in attachments
-        for each in recipient.get('attach', []):
+        attach = recipient.get('attach', []) + recipient.get('attach_more', [])
+        for each in attach:
             try:
                 cp(each, dir_path)
             except OSError as e:
